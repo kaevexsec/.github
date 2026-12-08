@@ -66,13 +66,21 @@ The industry spent twenty years learning to attack well. We are spending the nex
 
 ### lockswap
 
-Change the lock on encrypted data without losing the data.
+**Rotate the lock on encrypted data without decrypting and re-encrypting it.**
 
-Organizations sit on files wrapped in RSA, old passphrase schemes and OpenSSL formats that no longer meet policy. `lockswap` reads the old lock, applies a new one, verifies the result, and only then lets you delete the old copy.
+Every organization inherits files nobody can re-key: wrapped with RSA, protected by a passphrase, sealed in an OpenSSL format that stopped meeting policy years ago. Changing those locks usually means a re-encryption project measured in terabytes and weekends.
 
-Envelope encryption means changing a lock is re-wrapping a 32-byte key, not re-encrypting terabytes. Legacy RSA and PBKDF2 locks go in. Hybrid **X25519 + ML-KEM-768** (FIPS 203) comes out, combined with HKDF-SHA256, so if either half of the hybrid turns out weak the other still holds the key.
+lockswap changes the lock, not the data. It reads the existing lock, applies a new one, verifies the result, and only then lets you delete the old copy.
 
-Pure Go. Standard library only. Zero dependencies.
+- **Rotate without re-encrypting.** Data is sealed once under a data key, so a new lock re-wraps 32 bytes instead of rewriting the files.
+- **Data stays byte-identical.** Blocks are authenticated separately from the locks, so a swap leaves the payload provably untouched.
+- **Post-quantum where it matters.** Hybrid X25519 + ML-KEM-768 (FIPS 203) with HKDF-SHA256, so if either half weakens the other still holds the key.
+- **Legacy locks read in.** RSA-OAEP-SHA256 and PBKDF2 passphrases are the starting point, not a blocker.
+- **Verify, then delete.** The result is checked before the original is touched, with rollback for a staged migration.
+
+**Nothing to install but the binary.** Pure Go, standard library only, zero dependencies, and the installers check the SHA-256 before they write anything.
+
+**Honest by policy.** A per-file envelope format, so it rotates file locks rather than disk volumes, databases or TLS. Not independently audited. Test the full flow on a copy of your data before the first real run.
 
 [**Repository**](https://github.com/kaevexsec/lockswap) · [**Releases**](https://github.com/kaevexsec/lockswap/releases)
 
