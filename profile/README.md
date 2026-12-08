@@ -81,11 +81,21 @@ Pure Go. Standard library only. Zero dependencies.
 
 ### Kaevex Security Platform
 
-A native Win32/C security suite for Windows endpoints and servers: connection request control, sandboxed execution, filesystem and ransom monitoring, CVE inventory, and an operations view that reports what is actually running rather than what the brochure says is running.
+**Endpoint protection for Windows fleets, built to hold on the day everything else has a bad one.**
 
-No Python. No JVM. No .NET runtime. The components talk to Windows directly through CryptoAPI, BCrypt, the Windows Filtering Platform, IP Helper, VSS and AppContainer.
+Every endpoint product looks the same in a demo. The difference shows up when a connection nobody approved leaves the building, when an unsigned binary asks for the host, or when a shared drive starts being rewritten faster than the backup can follow.
 
-Review builds are compiled and published with their limits written down. Where an engine is not connected yet, the documentation says so.
+Kaevex is the control layer for that day: native on Windows endpoints and servers, seeing what is actually happening on the machine and stopping what should not be, instead of filing a report about it afterwards.
+
+- **Connection control.** Decide what leaves the machine.
+- **Contained execution.** Run untrusted code inside a boundary it cannot leave.
+- **Ransom detection.** Watch the writes that matter, with snapshots you can request.
+- **CVE inventory.** Know what is installed before the advisory is public.
+- **One operations view.** The state of the machine, not the state of the brochure.
+
+**Native by design.** A single Windows application, with no Python, JVM or .NET runtime to install, patch or trust.
+
+**Honest by policy.** Review builds ship with their limits written down, and any engine that is not connected yet is named as such. Read the limits before you trust the control.
 
 [**Platform repository**](https://github.com/Mohamed2007Sarhan/kaevex)
 
